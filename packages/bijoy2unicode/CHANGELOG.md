@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-11
+
+### Added
+- Zero-install CLI: `npx bijoy2unicode`.
+  - `bijoy2unicode <file> [--out <path>]` converts `.txt`, `.md`, `.csv`,
+    `.json`, `.docx`, `.odt`, `.rtf`, `.html`, and `.htm`.
+  - Stdin and stdout piping (`echo "..." | npx bijoy2unicode`).
+- Legacy Bijoy `.txt` that is not valid UTF-8 is decoded as Windows-1252
+  with an explicit byte table, so Node 18, 20, and 22 agree.
+  - `--check` reports leftover unmapped Bijoy characters and exits `1`
+    when any remain, so CI and data pipelines can fail the job.
+  - `--dir <inputDir> --out-dir <outputDir>` recursive batch conversion.
+  - `--help` and `--version`.
+- README visual of a Bijoy line, its Unicode result, and the CLI.
+
+Library exports, types, and the string / document converters are unchanged.
+
 ## [1.0.2] - 2026-05-24
 
 ### Changed

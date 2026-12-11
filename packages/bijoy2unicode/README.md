@@ -36,6 +36,37 @@ pnpm add bijoy2unicode
 yarn add bijoy2unicode
 ```
 
+## Command line
+
+<p align="center">
+  <img src="../../docs/images/cli-and-before-after.png" width="1080" alt="Bijoy ANSI Avgvi †mvbvi evsjv converted to Unicode আমার সোনার বাংলা, beside npx bijoy2unicode examples" />
+</p>
+
+No install step when you only need the converter. Node 18+:
+
+```bash
+echo "Avgvi †mvbvi evsjv" | npx bijoy2unicode
+# আমার সোনার বাংলা
+
+npx bijoy2unicode form.docx --out form-unicode.docx
+npx bijoy2unicode notes.txt --out notes-unicode.txt
+npx bijoy2unicode --check data.txt
+npx bijoy2unicode --dir ./in --out-dir ./out
+```
+
+| | |
+|---|---|
+| `bijoy2unicode <file> [--out <path>]` | Convert one file. Text goes to stdout unless `--out` is set. A `.docx` or `.odt` opened in a terminal is written to `<name>-unicode.<ext>`. |
+| stdin / stdout | `echo "..." \| npx bijoy2unicode`. Stdin is plain text. |
+| `--check` | After conversion, report leftover Bijoy characters. Exit `1` when any remain, `0` when the output is clean. |
+| `--dir <dir> --out-dir <dir>` | Convert every supported file under a directory. Folders are preserved. |
+| `--force` | Also convert text that has no Bijoy-only bytes (pure ASCII Bijoy such as `evsjv`). |
+| `--help` / `--version` | Usage, or the package version. |
+
+Files: `.txt`, `.md`, `.csv`, `.json`, `.docx`, `.odt`, `.rtf`, `.html`, `.htm`. `.csv` cells and `.json` strings are converted in place. `.docx` uses the font-aware converter, so English in a Latin font stays English. Legacy `.txt` saved as Windows-1252 is detected when the bytes are not valid UTF-8.
+
+Exit `2` means the command itself was invalid.
+
 ## Quick start
 
 ### String conversion

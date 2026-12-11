@@ -15,6 +15,28 @@ Convert legacy **Bijoy / Sutonny MJ** Bangla text and Word documents to **Unicod
   <a href="https://bijoy2unicode.jehadurre.me"><img src="https://img.shields.io/badge/Live-bijoy2unicode.jehadurre.me-22c55e?logo=vercel&logoColor=white" alt="Live demo" /></a>
 </p>
 
+## Command line
+
+<p align="center">
+  <img src="docs/images/cli-and-before-after.png" width="1080" alt="Bijoy ANSI Avgvi †mvbvi evsjv converted to Unicode আমার সোনার বাংলা, beside npx bijoy2unicode examples" />
+</p>
+
+Node 18 or newer. Nothing to install:
+
+```bash
+echo "Avgvi †mvbvi evsjv" | npx bijoy2unicode
+# আমার সোনার বাংলা
+
+npx bijoy2unicode form.docx --out form-unicode.docx
+npx bijoy2unicode notes.txt --out notes-unicode.txt
+npx bijoy2unicode --check data.txt
+npx bijoy2unicode --dir ./in --out-dir ./out
+```
+
+`--check` scans the converted text for leftover Bijoy characters and exits `1` when any remain, so a CI job or data pipeline can fail closed. `.docx` conversion is the same font-aware pass as the library: English in Calibri, Times New Roman, or Arial is left alone.
+
+Accepted inputs are `.txt`, `.md`, `.csv`, `.json`, `.docx`, `.odt`, `.rtf`, `.html`, and `.htm`, plus plain text on stdin. `.csv` and `.json` keep their structure. A terminal with no arguments prints `--help`.
+
 > If this converted a document you actually needed, please
 > **[star this repo](https://github.com/JehadurRE/Bijoy2Unicode)** — it is the main way other people find the tool.
 > Issues and awkward Bijoy `.docx` samples are also welcome.
@@ -36,7 +58,7 @@ Legacy binary `.doc` is different: the **npm package does not read `.doc`**. In 
 | [`bijoy2unicode-app`](bijoy2unicode-app) | The live web app — Next.js, drag-and-drop UI, optional CloudConvert BYOK for `.doc`. |
 | [`testfiles`](testfiles) | Real-world `.docx` regression samples. |
 
-The published package is [`bijoy2unicode`](https://www.npmjs.com/package/bijoy2unicode) (currently 1.0.2). Full API notes live in [`packages/bijoy2unicode/README.md`](packages/bijoy2unicode/README.md).
+The published package is [`bijoy2unicode`](https://www.npmjs.com/package/bijoy2unicode) (currently 1.1.0). Full API notes live in [`packages/bijoy2unicode/README.md`](packages/bijoy2unicode/README.md).
 
 ## Install
 
