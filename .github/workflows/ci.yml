@@ -25,3 +25,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Smoke-test the CLI bin
+        run: |
+          head -n 1 dist/cli.js | grep -qx '#!/usr/bin/env node'
+          node dist/cli.js --version
+          printf '%s\n' 'Avgvi †mvbvi evsjv' | node dist/cli.js | grep -qx 'আমার সোনার বাংলা'

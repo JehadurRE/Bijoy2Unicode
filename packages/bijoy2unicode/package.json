@@ -1,8 +1,11 @@
 {
   "name": "bijoy2unicode",
-  "version": "1.0.2",
-  "description": "Convert legacy Bijoy / Sutonny MJ Bangla text and Word documents (.docx, .doc, .odt, .rtf, .html, .txt) to Unicode Bengali. Strict font-aware detection keeps English untouched.",
+  "version": "1.1.0",
+  "description": "Convert legacy Bijoy / Sutonny MJ Bangla text and Word documents (.docx, .doc, .odt, .rtf, .html, .txt) to Unicode Bengali. Zero-install CLI: npx bijoy2unicode. Strict font-aware detection keeps English untouched.",
   "type": "module",
+  "bin": {
+    "bijoy2unicode": "./dist/cli.js"
+  },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -35,6 +38,8 @@
   "keywords": [
     "bijoy",
     "bijoy-to-unicode",
+    "cli",
+    "npx",
     "sutonny",
     "sutonny-mj",
     "bangla",

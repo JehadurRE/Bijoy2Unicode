@@ -4,6 +4,7 @@
  * Default entry: string conversion + helpers (no file/document I/O).
  * For .docx / .odt / .rtf / .html / .txt file conversion, import from
  * `bijoy2unicode/docx` (it pulls in JSZip).
+ * Command line: `npx bijoy2unicode` (see the package README).
  *
  * @example Basic string conversion
  * ```ts
