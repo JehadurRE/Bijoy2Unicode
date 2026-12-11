@@ -262,6 +262,29 @@ function convertBlock(text: string, force: boolean): string {
 }
 
 /**
+ * Windows-1252 bytes 0x80–0x9F. Node's `TextDecoder("windows-1252")` leaves
+ * these as U+0080–U+009F on some ICU builds (Node 20), so Bijoy's dagger
+ * byte never becomes U+2020. This is the same table `docx.ts` uses for RTF.
+ */
+const CP1252_C1 = [
+  0x20ac, 0x0081, 0x201a, 0x0192, 0x201e, 0x2026, 0x2020, 0x2021,
+  0x02c6, 0x2030, 0x0160, 0x2039, 0x0152, 0x008d, 0x017d, 0x008f,
+  0x0090, 0x2018, 0x2019, 0x201c, 0x201d, 0x2022, 0x2013, 0x2014,
+  0x02dc, 0x2122, 0x0161, 0x203a, 0x0153, 0x009d, 0x017e, 0x0178,
+];
+
+function cp1252Byte(byte: number): string {
+  if (byte >= 0x80 && byte <= 0x9f) return String.fromCharCode(CP1252_C1[byte - 0x80]!);
+  return String.fromCharCode(byte);
+}
+
+function decodeWindows1252(buf: Uint8Array): string {
+  let out = "";
+  for (const byte of buf) out += cp1252Byte(byte);
+  return out;
+}
+
+/**
  * Decode a Bijoy text file. Valid UTF-8 is used as-is. Bytes that are not
  * UTF-8 are read as Windows-1252, which is how legacy Bijoy editors saved
  * `.txt` files.
@@ -270,7 +293,7 @@ export function decodeInput(buf: Buffer): string {
   try {
     return new TextDecoder("utf-8", { fatal: true }).decode(buf);
   } catch {
-    return new TextDecoder("windows-1252").decode(buf);
+    return decodeWindows1252(buf);
   }
 }
 
@@ -561,10 +584,9 @@ async function odtCheckText(body: Buffer): Promise<string> {
 }
 
 function rtfCheckText(rtf: string): string {
-  const decoder = new TextDecoder("windows-1252");
   return rtf
     .replace(/\\'([0-9a-fA-F]{2})/g, (_full, hex: string) =>
-      decoder.decode(Uint8Array.of(Number.parseInt(hex, 16)))
+      cp1252Byte(Number.parseInt(hex, 16))
     )
     .replace(/\\u(-?\d+)\??/g, (_full, num: string) => {
       let code = Number(num);

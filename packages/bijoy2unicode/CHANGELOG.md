@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `bijoy2unicode <file> [--out <path>]` converts `.txt`, `.md`, `.csv`,
     `.json`, `.docx`, `.odt`, `.rtf`, `.html`, and `.htm`.
   - Stdin and stdout piping (`echo "..." | npx bijoy2unicode`).
+- Legacy Bijoy `.txt` that is not valid UTF-8 is decoded as Windows-1252
+  with an explicit byte table, so Node 18, 20, and 22 agree.
   - `--check` reports leftover unmapped Bijoy characters and exits `1`
     when any remain, so CI and data pipelines can fail the job.
   - `--dir <inputDir> --out-dir <outputDir>` recursive batch conversion.
