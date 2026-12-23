@@ -370,7 +370,8 @@ function charAt(s: string, i: number): string {
 }
 
 function rearrange(input: string): string {
-  let str = input;
+  // Two half glyphs (`¤§`) give a double halant; keep the one after a reph (`©¨`).
+  let str = input.replace(/([^র]্)্+/g, "$1");
   let i = 0;
 
   // First pass: handle reph (র + halant) when surrounded by halant.
@@ -420,20 +421,17 @@ function rearrange(input: string): string {
       charAt(str, i) === "র" &&
       isBanglaHalant(charAt(str, i + 1)) &&
       i > 0 &&
-      // Previous char must be a banjonborno that does NOT itself form a
-      // halanted conjunct head (otherwise it's `র + ্ + halant` and the
-      // first pass already handled it).
-      isBanglaBanjonborno(charAt(str, i - 1)) &&
-      !isBanglaHalant(charAt(str, i - 2))
+      // The consonant (or last consonant of a conjunct) the reph sits on.
+      isBanglaBanjonborno(charAt(str, i - 1))
     ) {
       // Walk backwards over any consonant + halant pairs to find the start
       // of the cluster the reph should attach to.
       let j = 1;
       while (true) {
-        if (i - j - 1 < 0) break;
         if (
-          isBanglaBanjonborno(charAt(str, i - j - 1)) &&
-          isBanglaHalant(charAt(str, i - j))
+          isBanglaHalant(charAt(str, i - j - 1)) &&
+          isBanglaBanjonborno(charAt(str, i - j - 2)) &&
+          charAt(str, i - j - 2) !== "র" // never walk back over an earlier reph
         ) {
           j += 2;
         } else {
