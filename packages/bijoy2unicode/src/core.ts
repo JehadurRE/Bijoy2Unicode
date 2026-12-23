@@ -374,40 +374,6 @@ function rearrange(input: string): string {
   let str = input.replace(/([^র]্)্+/g, "$1");
   let i = 0;
 
-  // First pass: handle reph (র + halant) when surrounded by halant.
-  while (i < str.length) {
-    if (
-      i < str.length - 1 &&
-      charAt(str, i) === "র" &&
-      isBanglaHalant(charAt(str, i + 1)) &&
-      isBanglaHalant(charAt(str, i - 1))
-    ) {
-      let j = 1;
-      while (true) {
-        if (i - j < 0) break;
-        if (
-          isBanglaBanjonborno(charAt(str, i - j)) &&
-          isBanglaHalant(charAt(str, i - j - 1))
-        ) {
-          j += 2;
-        } else if (j === 1 && isBanglaKar(charAt(str, i - j))) {
-          j += 1;
-        } else {
-          break;
-        }
-      }
-      str =
-        str.slice(0, i - j) +
-        charAt(str, i) +
-        charAt(str, i + 1) +
-        str.slice(i - j, i) +
-        str.slice(i + 2);
-      i += 1;
-      continue;
-    }
-    i += 1;
-  }
-
   // Reph reorder for the trailing-© case: pattern is [consonant cluster] +
   // র + ্, whatever follows it.
   // Bijoy types `©` right after the consonant the reph attaches to, so we
@@ -415,7 +381,6 @@ function rearrange(input: string): string {
   // Examples handled:
   //   ক ড র ্      → ক র ্ ড      (Bijoy `KW©`)
   //   ক ম র ্ ক ত র ্ া র → কর্মকর্তার (Bijoy `Kg©KZ©vi`)
-  i = 0;
   while (i < str.length - 1) {
     if (
       charAt(str, i) === "র" &&

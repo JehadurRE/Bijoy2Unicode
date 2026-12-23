@@ -26,6 +26,9 @@ const cases: Array<[string, string]> = [
   ["KvwË©K", "কার্ত্তিক"],
   ["Av`ª©", "আর্দ্র"],
   ["K¤§©Pvix", "কর্ম্মচারী"],
+  // Ra-phala + ya-phala is not a reph
+  ["Uª¨vK", "ট্র্যাক"],
+  ["÷ª¨v‡UwR", "স্ট্র্যাটেজি"],
   // Í alternate (alternative em-dash for ন্ত / স্ত)
   ["we¯ÍvwiZ", "বিস্তারিত"],
   ["msµvšÍ", "সংক্রান্ত"],
