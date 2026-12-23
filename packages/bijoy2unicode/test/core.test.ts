@@ -16,6 +16,11 @@ const cases: Array<[string, string]> = [
   // Reph (©)
   ["(†iKW©)", "(রেকর্ড)"],
   ["Kg©KZ©vi", "কর্মকর্তার"],
+  // Reph before a conjunct
+  ["ch©šÍ", "পর্যন্ত"],
+  ["wbw`©ó", "নির্দিষ্ট"],
+  ["Kvh©µg", "কার্যক্রম"],
+  ["me©¯Í‡i", "সর্বস্তরে"],
   // Í alternate (alternative em-dash for ন্ত / স্ত)
   ["we¯ÍvwiZ", "বিস্তারিত"],
   ["msµvšÍ", "সংক্রান্ত"],

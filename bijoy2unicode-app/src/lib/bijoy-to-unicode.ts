@@ -408,7 +408,7 @@ function rearrange(input: string): string {
   }
 
   // Reph reorder for the trailing-© case: pattern is [consonant cluster] +
-  // র + ্ at the end of a syllable (i.e. NOT followed by another consonant).
+  // র + ্, whatever follows it.
   // Bijoy types `©` right after the consonant the reph attaches to, so we
   // need to move `র + ্` *before* the consonant cluster it sits behind.
   // Examples handled:
@@ -424,16 +424,7 @@ function rearrange(input: string): string {
       // halanted conjunct head (otherwise it's `র + ্ + halant` and the
       // first pass already handled it).
       isBanglaBanjonborno(charAt(str, i - 1)) &&
-      !isBanglaHalant(charAt(str, i - 2)) &&
-      // The reph must be at end of cluster — meaning the next char after
-      // the halant must NOT be the start of a new halanted conjunct.
-      // Specifically, block only if (i+2, i+3) is consonant + halant —
-      // that pattern means the reph is genuinely in the middle of a
-      // multi-consonant cluster and should be left alone.
-      !(
-        isBanglaBanjonborno(charAt(str, i + 2)) &&
-        isBanglaHalant(charAt(str, i + 3))
-      )
+      !isBanglaHalant(charAt(str, i - 2))
     ) {
       // Walk backwards over any consonant + halant pairs to find the start
       // of the cluster the reph should attach to.
