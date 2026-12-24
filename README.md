@@ -58,7 +58,7 @@ Legacy binary `.doc` is different: the **npm package does not read `.doc`**. In 
 | [`bijoy2unicode-app`](bijoy2unicode-app) | The live web app — Next.js, drag-and-drop UI, optional CloudConvert BYOK for `.doc`. |
 | [`testfiles`](testfiles) | Real-world `.docx` regression samples. |
 
-The published package is [`bijoy2unicode`](https://www.npmjs.com/package/bijoy2unicode) (currently 1.1.0). Full API notes live in [`packages/bijoy2unicode/README.md`](packages/bijoy2unicode/README.md).
+The published package is [`bijoy2unicode`](https://www.npmjs.com/package/bijoy2unicode) (currently 1.1.1). Full API notes live in [`packages/bijoy2unicode/README.md`](packages/bijoy2unicode/README.md).
 
 ## Install
 
