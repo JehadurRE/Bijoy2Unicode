@@ -16,6 +16,19 @@ const cases: Array<[string, string]> = [
   // Reph (©)
   ["(†iKW©)", "(রেকর্ড)"],
   ["Kg©KZ©vi", "কর্মকর্তার"],
+  // Reph before a conjunct
+  ["ch©šÍ", "পর্যন্ত"],
+  ["wbw`©ó", "নির্দিষ্ট"],
+  ["Kvh©µg", "কার্যক্রম"],
+  ["me©¯Í‡i", "সর্বস্তরে"],
+  // Reph on a conjunct, or on a consonant after ra-phala
+  ["D×©Zb", "উর্দ্ধতন"],
+  ["KvwË©K", "কার্ত্তিক"],
+  ["Av`ª©", "আর্দ্র"],
+  ["K¤§©Pvix", "কর্ম্মচারী"],
+  // Ra-phala + ya-phala is not a reph
+  ["Uª¨vK", "ট্র্যাক"],
+  ["÷ª¨v‡UwR", "স্ট্র্যাটেজি"],
   // Í alternate (alternative em-dash for ন্ত / স্ত)
   ["we¯ÍvwiZ", "বিস্তারিত"],
   ["msµvšÍ", "সংক্রান্ত"],

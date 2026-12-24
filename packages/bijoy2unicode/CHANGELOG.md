@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- Reph (`©`) now lands in front of the right consonant or conjunct when a
+  conjunct follows it (`ch©šÍ` → পর্যন্ত) or when it sits on a conjunct
+  (`KvwË©K` → কার্ত্তিক).
+- Ra-phala followed by ya-phala is no longer turned into a reph
+  (`Uª¨vK` → ট্র্যাক).
+
 ## [1.1.0] - 2026-12-11
 
 ### Added
