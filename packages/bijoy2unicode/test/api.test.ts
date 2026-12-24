@@ -34,5 +34,5 @@ test("package bin points at dist/cli.js", () => {
     readFileSync(new URL("../package.json", import.meta.url), "utf8")
   ) as { bin: { bijoy2unicode: string }; version: string };
   assert.equal(pkg.bin.bijoy2unicode, "./dist/cli.js");
-  assert.equal(pkg.version, "1.1.0");
+  assert.equal(pkg.version, "1.1.1");
 });

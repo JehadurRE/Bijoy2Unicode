@@ -7,12 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-24
+
 ### Fixed
 - Reph (`©`) now lands in front of the right consonant or conjunct when a
   conjunct follows it (`ch©šÍ` → পর্যন্ত) or when it sits on a conjunct
-  (`KvwË©K` → কার্ত্তিক).
+  (`KvwË©K` → কার্ত্তিক). Thanks @kolinabir (#2).
 - Ra-phala followed by ya-phala is no longer turned into a reph
   (`Uª¨vK` → ট্র্যাক).
+
+### Performance
+- Reph rearrangement is now linear-time on long text instead of rebuilding
+  the whole string for every moved reph, so converting a large
+  reph-heavy document no longer takes seconds (#3). Output is unchanged.
 
 ## [1.1.0] - 2026-12-11
 

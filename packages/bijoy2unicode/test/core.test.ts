@@ -98,3 +98,25 @@ test("isSuspiciousLeftover: Latin extended is suspicious", () => {
   assert.equal(isSuspiciousLeftover("‡"), true);
   assert.equal(isSuspiciousLeftover("§"), true);
 });
+
+test("reph rearrangement stays linear on long reph-heavy text", () => {
+  // Regression test for issue #3: rearranging used to rebuild the whole
+  // string for every moved reph, so ~208k characters of reph-heavy text
+  // took several seconds. The linear version converts it in well under
+  // 500 ms (about 0.1-0.15 s locally); the threshold is generous enough
+  // for slow CI runners while still catching a quadratic regression.
+  const phrase = "Kg©KZ©vi ch©šÍ Kvh©µg me©¯Í‡i ";
+  const expectedPhrase = "কর্মকর্তার পর্যন্ত কার্যক্রম সর্বস্তরে ";
+  const repeats = Math.ceil(208_000 / phrase.length);
+  const input = phrase.repeat(repeats);
+  assert.ok(input.length >= 208_000);
+  convertBijoyToUnicode(phrase.repeat(100)); // warm up
+  const start = performance.now();
+  const output = convertBijoyToUnicode(input);
+  const elapsedMs = performance.now() - start;
+  assert.equal(output, expectedPhrase.repeat(repeats));
+  assert.ok(
+    elapsedMs < 500,
+    `converting ${input.length} reph-heavy characters took ${elapsedMs.toFixed(1)} ms`
+  );
+});

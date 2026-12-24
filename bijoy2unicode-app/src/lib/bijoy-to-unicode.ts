@@ -364,14 +364,77 @@ function isSpace(c: string): boolean {
   return c === " " || c === "\t" || c === "\n" || c === "\r";
 }
 
-function charAt(s: string, i: number): string {
-  if (i < 0 || i >= s.length) return "";
-  return s.charAt(i);
-}
-
 function rearrange(input: string): string {
   // Two half glyphs (`¤§`) give a double halant; keep the one after a reph (`©¨`).
-  let str = input.replace(/([^র]্)্+/g, "$1");
+  const collapsed = input.replace(/([^র]্)্+/g, "$1");
+
+  // Work on an array of UTF-16 code units (the same indexing the string
+  // version used) and join once at the end. Every edit below only permutes
+  // a small local window — the consonant cluster a reph sits on, or two or
+  // three neighbouring characters — so no edit rebuilds or shifts the whole
+  // text. That keeps rearrangement linear in the length of the input
+  // instead of quadratic on long reph-heavy documents (issue #3).
+  let chars = collapsed.split("");
+  let length = chars.length;
+  // Logical indices removed by the one shrinking edit (ে + া → ো and
+  // ে + ৗ → ৌ below). The removed slot is left as "" in `chars` — a
+  // tombstone the final join drops — instead of shifting the whole suffix
+  // left on every merge. Deletions happen at the scan cursor, which only
+  // moves forward, so this list stays sorted and a logical index maps to
+  // its physical slot by counting the deletions at or before it.
+  let deletedAt: number[] = [];
+
+  const physicalIndex = (logical: number): number => {
+    let lo = 0;
+    let hi = deletedAt.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (deletedAt[mid] <= logical) lo = mid + 1;
+      else hi = mid;
+    }
+    return logical + lo;
+  };
+  const at = (logical: number): string =>
+    logical < 0 || logical >= length ? "" : chars[physicalIndex(logical)];
+  const setAt = (logical: number, ch: string): void => {
+    chars[physicalIndex(logical)] = ch;
+  };
+  const reset = (text: string): void => {
+    chars = text.split("");
+    length = chars.length;
+    deletedAt = [];
+  };
+  // Rotate the window [start, end) right by `shift` places, in place.
+  const rotateRight = (start: number, end: number, shift: number): void => {
+    const size = end - start;
+    if (size <= 1) return;
+    const by = ((shift % size) + size) % size;
+    if (by === 0) return;
+    const window: string[] = [];
+    for (let k = 0; k < size; k++) window.push(at(start + k));
+    for (let k = 0; k < size; k++) {
+      setAt(start + k, window[(k - by + size) % size]);
+    }
+  };
+  // Move the র + halant at i in front of the cluster [i - j, i).
+  const moveRephBeforeCluster = (i: number, j: number): void => {
+    const start = i - j;
+    if (start >= 0) {
+      rotateRight(start, i + 2, 2);
+      return;
+    }
+    // A cluster walk that runs past the start of the string: keep the
+    // original slice-based result for this pathological case.
+    const str = chars.join("");
+    reset(
+      str.slice(0, start) +
+        at(i) +
+        at(i + 1) +
+        str.slice(start, i) +
+        str.slice(i + 2)
+    );
+  };
+
   let i = 0;
 
   // Reph reorder for the trailing-© case: pattern is [consonant cluster] +
@@ -381,73 +444,60 @@ function rearrange(input: string): string {
   // Examples handled:
   //   ক ড র ্      → ক র ্ ড      (Bijoy `KW©`)
   //   ক ম র ্ ক ত র ্ া র → কর্মকর্তার (Bijoy `Kg©KZ©vi`)
-  while (i < str.length - 1) {
+  while (i < length - 1) {
     if (
-      charAt(str, i) === "র" &&
-      isBanglaHalant(charAt(str, i + 1)) &&
+      at(i) === "র" &&
+      isBanglaHalant(at(i + 1)) &&
       i > 0 &&
       // The consonant (or last consonant of a conjunct) the reph sits on.
-      isBanglaBanjonborno(charAt(str, i - 1))
+      isBanglaBanjonborno(at(i - 1))
     ) {
       // Walk backwards over any consonant + halant pairs to find the start
       // of the cluster the reph should attach to.
       let j = 1;
       while (true) {
         if (
-          isBanglaHalant(charAt(str, i - j - 1)) &&
-          isBanglaBanjonborno(charAt(str, i - j - 2)) &&
-          charAt(str, i - j - 2) !== "র" // never walk back over an earlier reph
+          isBanglaHalant(at(i - j - 1)) &&
+          isBanglaBanjonborno(at(i - j - 2)) &&
+          at(i - j - 2) !== "র" // never walk back over an earlier reph
         ) {
           j += 2;
         } else {
           break;
         }
       }
-      str =
-        str.slice(0, i - j) +
-        charAt(str, i) + // র
-        charAt(str, i + 1) + // halant
-        str.slice(i - j, i) + // the cluster
-        str.slice(i + 2);
+      moveRephBeforeCluster(i, j);
       i += 2; // skip past the now-relocated reph
       continue;
     }
     i += 1;
   }
 
-  str = applyMap(str, proConversionMap);
+  reset(applyMap(chars.join(""), proConversionMap));
 
   // Second pass.
   i = 0;
-  while (i < str.length) {
+  while (i < length) {
     // Reph reorder when followed by another conjunct.
     if (
-      i < str.length - 1 &&
-      charAt(str, i) === "র" &&
-      isBanglaHalant(charAt(str, i + 1)) &&
-      !isBanglaHalant(charAt(str, i - 1)) &&
-      isBanglaHalant(charAt(str, i + 2))
+      i < length - 1 &&
+      at(i) === "র" &&
+      isBanglaHalant(at(i + 1)) &&
+      !isBanglaHalant(at(i - 1)) &&
+      isBanglaHalant(at(i + 2))
     ) {
       let j = 1;
       while (true) {
         if (i - j < 0) break;
-        if (
-          isBanglaBanjonborno(charAt(str, i - j)) &&
-          isBanglaHalant(charAt(str, i - j - 1))
-        ) {
+        if (isBanglaBanjonborno(at(i - j)) && isBanglaHalant(at(i - j - 1))) {
           j += 2;
-        } else if (j === 1 && isBanglaKar(charAt(str, i - j))) {
+        } else if (j === 1 && isBanglaKar(at(i - j))) {
           j += 1;
         } else {
           break;
         }
       }
-      str =
-        str.slice(0, i - j) +
-        charAt(str, i) +
-        charAt(str, i + 1) +
-        str.slice(i - j, i) +
-        str.slice(i + 2);
+      moveRephBeforeCluster(i, j);
       i += 1;
       continue;
     }
@@ -455,97 +505,69 @@ function rearrange(input: string): string {
     // Vowel + halant + consonant -> halant + consonant + vowel
     if (
       i > 0 &&
-      charAt(str, i) === HALANT &&
-      (isBanglaKar(charAt(str, i - 1)) || isBanglaNukta(charAt(str, i - 1))) &&
-      i < str.length - 1
+      at(i) === HALANT &&
+      (isBanglaKar(at(i - 1)) || isBanglaNukta(at(i - 1))) &&
+      i < length - 1
     ) {
-      str =
-        str.slice(0, i - 1) +
-        charAt(str, i) +
-        charAt(str, i + 1) +
-        charAt(str, i - 1) +
-        str.slice(i + 2);
+      rotateRight(i - 1, i + 2, 2);
     }
 
     // র + halant + vowel -> vowel + র + halant
     if (
       i > 0 &&
-      i < str.length - 1 &&
-      charAt(str, i) === HALANT &&
-      charAt(str, i - 1) === "\u09B0" &&
-      charAt(str, i - 2) !== HALANT &&
-      isBanglaKar(charAt(str, i + 1))
+      i < length - 1 &&
+      at(i) === HALANT &&
+      at(i - 1) === "র" &&
+      at(i - 2) !== HALANT &&
+      isBanglaKar(at(i + 1))
     ) {
-      str =
-        str.slice(0, i - 1) +
-        charAt(str, i + 1) +
-        charAt(str, i - 1) +
-        charAt(str, i) +
-        str.slice(i + 2);
+      rotateRight(i - 1, i + 2, 1);
     }
 
     // Pre-kar to post-kar Unicode placement.
-    if (
-      i < str.length - 1 &&
-      isBanglaPreKar(charAt(str, i)) &&
-      !isSpace(charAt(str, i + 1))
-    ) {
-      let temp = str.slice(0, i);
+    if (i < length - 1 && isBanglaPreKar(at(i)) && !isSpace(at(i + 1))) {
       let j = 1;
-      while (
-        i + j < str.length - 1 &&
-        isBanglaBanjonborno(charAt(str, i + j))
-      ) {
-        if (
-          i + j < str.length &&
-          isBanglaHalant(charAt(str, i + j + 1))
-        ) {
+      while (i + j < length - 1 && isBanglaBanjonborno(at(i + j))) {
+        if (i + j < length && isBanglaHalant(at(i + j + 1))) {
           j += 2;
         } else {
           break;
         }
       }
-      temp += str.slice(i + 1, i + j + 1);
-
-      let l = 0;
-      if (
-        charAt(str, i) === "ে" &&
-        charAt(str, i + j + 1) === "া"
-      ) {
-        temp += "ো";
-        l = 1;
-      } else if (
-        charAt(str, i) === "ে" &&
-        charAt(str, i + j + 1) === "ৗ"
-      ) {
-        temp += "ৌ";
-        l = 1;
-      } else {
-        temp += charAt(str, i);
+      // ে + া → ো and ে + ৗ → ৌ merge into one character, dropping the
+      // া / ৗ after the cluster.
+      let placed = at(i);
+      let merge = false;
+      if (at(i) === "ে" && at(i + j + 1) === "া") {
+        placed = "ো";
+        merge = true;
+      } else if (at(i) === "ে" && at(i + j + 1) === "ৗ") {
+        placed = "ৌ";
+        merge = true;
       }
-
-      temp += str.slice(i + j + l + 1);
-      str = temp;
+      // Move the pre-kar behind its cluster: rotate [i, i + j + 1) left
+      // by one. The cluster may run to the end of the string, in which
+      // case the window ends there.
+      const end = Math.min(i + j + 1, length);
+      rotateRight(i, end, end - i - 1);
+      setAt(end - 1, placed);
+      if (merge) {
+        chars[physicalIndex(i + j + 1)] = "";
+        deletedAt.push(i + j + 1);
+        length -= 1;
+      }
       i += j;
     }
 
     // Nukta after kar
-    if (
-      i < str.length - 1 &&
-      isBanglaNukta(charAt(str, i)) &&
-      isBanglaPostKar(charAt(str, i + 1))
-    ) {
-      str =
-        str.slice(0, i) +
-        charAt(str, i + 1) +
-        charAt(str, i) +
-        str.slice(i + 2);
+    if (i < length - 1 && isBanglaNukta(at(i)) && isBanglaPostKar(at(i + 1))) {
+      rotateRight(i, i + 2, 1);
     }
 
     i += 1;
   }
 
-  return str;
+  return chars.join("");
 }
 
 /**
