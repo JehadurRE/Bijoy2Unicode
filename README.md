@@ -117,6 +117,10 @@ These are cases the library is written to handle, including some encodings other
 - **`.html` conversion** needs `DOMParser` (browser). On a server, extract text and use `convertBijoyToUnicode`.
 - Pure-ASCII Bijoy (`bvg wcZvi bvg` with no high-byte characters) is ambiguous in `.txt` / `.rtf`. Use `force: true` if you know it is Bijoy.
 
+## Benchmark vs bangla-kit
+
+bijoy2unicode v1.1.1 and bangla-kit 0.3.0's beta Bijoy converter were run head-to-head on the same 14 reph and conjunct cases on 25 Dec 2026: **both scored 14/14**. Full table, case-set disclosure, and the one byte-level difference (য় encoding) are in [docs/benchmark-vs-bangla-kit-0.3.0.md](docs/benchmark-vs-bangla-kit-0.3.0.md).
+
 ## Development
 
 ```bash
