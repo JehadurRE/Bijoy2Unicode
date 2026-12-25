@@ -4,6 +4,8 @@ Run 25 Dec 2026, both packages installed from npm at the exact versions named, i
 
 **Case set disclosure:** the 14 cases are the reph/conjunct-heavy cases from bijoy2unicode's own test suite, so this set is friendlier to bijoy2unicode than a neutral corpus would be. Claims below cover only these cases.
 
+![Benchmark: both converters 14/14](images/benchmark-vs-bangla-kit.svg)
+
 ## Results
 
 **Both converters: 14/14 correct** (compared after Unicode NFC normalisation).

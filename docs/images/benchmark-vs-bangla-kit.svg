@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-label="Benchmark: bijoy2unicode v1.1.1 and bangla-kit 0.3.0 beta both score 14 of 14 on reph and conjunct cases">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="barA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ec4899"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="barB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="300" rx="18" fill="url(#bg)"/>
+  <text x="44" y="52" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#f8fafc">Bijoy → Unicode: head-to-head benchmark</text>
+  <text x="44" y="80" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#cbd5e1">14 shared reph + conjunct cases · কর্মকর্তার · শিক্ষা · প্রধানমন্ত্রী · কৃষিবিজ্ঞান · 25 Dec 2026</text>
+
+  <text x="44" y="128" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f8fafc">bijoy2unicode v1.1.1</text>
+  <rect x="44" y="140" width="620" height="26" rx="13" fill="#1e293b"/>
+  <rect x="44" y="140" width="0" height="26" rx="13" fill="url(#barA)">
+    <animate attributeName="width" from="0" to="620" dur="1.4s" begin="0.2s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1"/>
+  </rect>
+  <text x="684" y="159" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#fbbf24" opacity="0">14/14
+    <animate attributeName="opacity" from="0" to="1" dur="0.4s" begin="1.5s" fill="freeze"/>
+  </text>
+
+  <text x="44" y="204" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f8fafc">bangla-kit 0.3.0 (beta converter)</text>
+  <rect x="44" y="216" width="620" height="26" rx="13" fill="#1e293b"/>
+  <rect x="44" y="216" width="0" height="26" rx="13" fill="url(#barB)">
+    <animate attributeName="width" from="0" to="620" dur="1.4s" begin="0.45s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1"/>
+  </rect>
+  <text x="684" y="235" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#34d399" opacity="0">14/14
+    <animate attributeName="opacity" from="0" to="1" dur="0.4s" begin="1.75s" fill="freeze"/>
+  </text>
+
+  <text x="44" y="278" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#94a3b8">A tie on these cases — full table and case-set disclosure in docs/benchmark-vs-bangla-kit-0.3.0.md</text>
+</svg>

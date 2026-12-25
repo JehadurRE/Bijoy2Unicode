@@ -119,6 +119,8 @@ These are cases the library is written to handle, including some encodings other
 
 ## Benchmark vs bangla-kit
 
+![Benchmark: bijoy2unicode v1.1.1 and bangla-kit 0.3.0 beta both 14/14](docs/images/benchmark-vs-bangla-kit.svg)
+
 bijoy2unicode v1.1.1 and bangla-kit 0.3.0's beta Bijoy converter were run head-to-head on the same 14 reph and conjunct cases on 25 Dec 2026: **both scored 14/14**. Full table, case-set disclosure, and the one byte-level difference (য় encoding) are in [docs/benchmark-vs-bangla-kit-0.3.0.md](docs/benchmark-vs-bangla-kit-0.3.0.md).
 
 ## Development
