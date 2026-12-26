@@ -15,6 +15,15 @@ Convert legacy **Bijoy / Sutonny MJ** Bangla text and Word documents to **Unicod
   <a href="https://bijoy2unicode.jehadurre.me"><img src="https://img.shields.io/badge/Live-bijoy2unicode.jehadurre.me-22c55e?logo=vercel&logoColor=white" alt="Live demo" /></a>
 </p>
 
+<p align="center">
+  <a href="docs/demo.png"><img src="docs/demo.gif" width="900" alt="Typing Bijoy Avgvi †mvbvi evsjv into the web app and seeing Unicode আমার সোনার বাংলা appear live" /></a>
+</p>
+
+<p align="center">
+  Demo recorded with <a href="https://github.com/JehadurRE/rolltape">rolltape</a> (<a href="demo/demo.tape"><code>demo/demo.tape</code></a>).
+  Poster frame: <a href="docs/demo.png"><code>docs/demo.png</code></a>.
+</p>
+
 ## Command line
 
 <p align="center">
