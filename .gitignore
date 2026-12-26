@@ -37,3 +37,6 @@ testfiles/output/
 # Tooling
 .eslintcache
 .cache/
+
+# rolltape render cache
+.rolltape/
