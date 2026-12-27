@@ -2,7 +2,7 @@
 # Record from the repo root:
 #   npm --prefix bijoy2unicode-app install
 #   npm --prefix bijoy2unicode-app run build
-#   npx rolltape@0.2.1 run demo/demo.tape --serve "npm --prefix bijoy2unicode-app run start -- -p 4175 -H 127.0.0.1"
+#   npx rolltape@0.3.1 run demo/demo.tape --serve "npm --prefix bijoy2unicode-app run start -- -p 4175 -H 127.0.0.1"
 Output docs/demo.gif docs/demo.png
 
 Set Viewport 1104x800
