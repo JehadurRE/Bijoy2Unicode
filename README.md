@@ -24,6 +24,17 @@ Convert legacy **Bijoy / Sutonny MJ** Bangla text and Word documents to **Unicod
   Poster frame: <a href="docs/demo.png"><code>docs/demo.png</code></a>.
 </p>
 
+<p align="center">
+  <a href="docs/upload-demo.png"><img src="docs/upload-demo.gif" width="900" alt="Uploading a Bijoy .docx (demo/fixtures/bijoy-sample.docx) into the web app and getting bijoy-sample-unicode.docx back, converted in the browser" /></a>
+</p>
+
+<p align="center">
+  A real <code>.docx</code> upload, recorded with rolltape's <code>Upload</code> action
+  (<a href="demo/upload.tape"><code>demo/upload.tape</code></a>,
+  fixture <a href="demo/fixtures/bijoy-sample.docx"><code>demo/fixtures/bijoy-sample.docx</code></a>).
+  Poster frame: <a href="docs/upload-demo.png"><code>docs/upload-demo.png</code></a>.
+</p>
+
 ## Command line
 
 <p align="center">
